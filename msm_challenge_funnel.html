@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>21-Day Semen Intention Challenge | Men's Sexual Mastery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --deep-stone: #1A1714;
+    --shadow-earth: #2E2A25;
+    --sacred-gold: #8B7355;
+    --warm-amber: #C4A97D;
+    --marble-cream: #F0ECE4;
+    --warm-mist: #B5A99A;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--deep-stone);
+    color: var(--marble-cream);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Noise texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ─── STEPS ─────────────────────────────────────────── */
+  .step { display: none; animation: fadeUp 0.55s ease both; }
+  .step.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── HERO SECTION ───────────────────────────────────── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 24px 60px;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--sacred-gold), transparent);
+  }
+
+  /* Radial glow behind headline */
+  .hero-glow {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -55%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(139,115,85,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .eyebrow {
+    font-family: 'Jost', sans-serif;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--sacred-gold);
+    margin-bottom: 28px;
+    position: relative;
+  }
+
+  .hero-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: clamp(38px, 6vw, 72px);
+    line-height: 1.1;
+    color: var(--marble-cream);
+    max-width: 780px;
+    margin: 0 auto 20px;
+    position: relative;
+  }
+
+  .hero-headline em {
+    font-style: italic;
+    color: var(--warm-amber);
+  }
+
+  .divider {
+    width: 48px;
+    height: 1px;
+    background: var(--sacred-gold);
+    margin: 28px auto;
+  }
+
+  .hero-sub {
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 17px;
+    color: var(--warm-mist);
+    max-width: 560px;
+    margin: 0 auto 44px;
+    line-height: 1.75;
+    position: relative;
+  }
+
+  /* ─── PHASES STRIP ───────────────────────────────────── */
+  .phases {
+    display: flex;
+    gap: 0;
+    max-width: 640px;
+    width: 100%;
+    margin: 0 auto 48px;
+    border: 1px solid rgba(139,115,85,0.3);
+    position: relative;
+  }
+
+  .phase {
+    flex: 1;
+    padding: 16px 12px;
+    text-align: center;
+    border-right: 1px solid rgba(139,115,85,0.3);
+  }
+  .phase:last-child { border-right: none; }
+
+  .phase-days {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--warm-amber);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .phase-name {
+    font-family: 'Jost', sans-serif;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--sacred-gold);
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .phase-desc {
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    font-weight: 300;
+    color: var(--warm-mist);
+    line-height: 1.5;
+  }
+
+  /* ─── CTA BUTTON ─────────────────────────────────────── */
+  .cta-btn {
+    display: inline-block;
+    font-family: 'Jost', sans-serif;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--marble-cream);
+    background: transparent;
+    border: 1px solid var(--sacred-gold);
+    padding: 18px 44px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+  }
+
+  .cta-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--sacred-gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+    z-index: -1;
+  }
+
+  .cta-btn:hover::before { transform: scaleX(1); }
+  .cta-btn:hover { color: var(--deep-stone); }
+
+  .cta-note {
+    font-size: 11px;
+    color: var(--warm-mist);
+    margin-top: 14px;
+    letter-spacing: 1px;
+  }
+
+  /* ─── FORM STEP ──────────────────────────────────────── */
+  .form-wrap {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 80px 24px;
+  }
+
+  .step-eyebrow {
+    font-family: 'Jost', sans-serif;
+    font-weight: 600;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--sacred-gold);
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .step-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: clamp(30px, 5vw, 48px);
+    line-height: 1.15;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+
+  .step-sub {
+    font-size: 15px;
+    color: var(--warm-mist);
+    text-align: center;
+    margin-bottom: 40px;
+    line-height: 1.7;
+  }
+
+  .field-group { margin-bottom: 20px; }
+
+  label {
+    display: block;
+    font-family: 'Jost', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--sacred-gold);
+    margin-bottom: 8px;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"] {
+    width: 100%;
+    background: var(--shadow-earth);
+    border: 1px solid rgba(139,115,85,0.35);
+    border-radius: 0;
+    color: var(--marble-cream);
+    font-family: 'Jost', sans-serif;
+    font-size: 15px;
+    font-weight: 300;
+    padding: 16px 20px;
+    outline: none;
+    transition: border-color 0.25s;
+    -webkit-appearance: none;
+  }
+
+  input[type="text"]::placeholder,
+  input[type="email"]::placeholder,
+  input[type="tel"]::placeholder {
+    color: rgba(181,169,154,0.4);
+  }
+
+  input:focus { border-color: var(--sacred-gold); }
+
+  .submit-btn {
+    width: 100%;
+    margin-top: 8px;
+  }
+
+  .privacy-note {
+    font-size: 11px;
+    color: rgba(181,169,154,0.5);
+    text-align: center;
+    margin-top: 16px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ─── VIDEO STEP ─────────────────────────────────────── */
+  .video-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 80px 24px;
+  }
+
+  .video-frame {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    border: 1px solid rgba(139,115,85,0.3);
+    margin-bottom: 40px;
+    background: var(--shadow-earth);
+  }
+
+  .video-frame iframe,
+  .video-frame video {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+  }
+
+  .video-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    color: var(--warm-mist);
+  }
+
+  .play-icon {
+    width: 64px; height: 64px;
+    border: 1px solid var(--sacred-gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .play-icon svg { margin-left: 4px; }
+
+  .video-label {
+    font-family: 'Jost', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--sacred-gold);
+  }
+
+  /* ─── PODCAST STEP ───────────────────────────────────── */
+  .content-wrap {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 80px 24px;
+  }
+
+  .podcast-card {
+    background: var(--shadow-earth);
+    border: 1px solid rgba(139,115,85,0.3);
+    padding: 32px;
+    margin-bottom: 32px;
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+  }
+
+  .podcast-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 600;
+    color: rgba(139,115,85,0.3);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .podcast-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--marble-cream);
+    margin-bottom: 8px;
+  }
+
+  .podcast-info p {
+    font-size: 14px;
+    color: var(--warm-mist);
+    line-height: 1.65;
+    margin-bottom: 16px;
+  }
+
+  .listen-link {
+    font-family: 'Jost', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--sacred-gold);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+  }
+
+  /* ─── SKOOL STEP ─────────────────────────────────────── */
+  .skool-card {
+    background: var(--shadow-earth);
+    border: 1px solid rgba(139,115,85,0.3);
+    padding: 40px 32px;
+    text-align: center;
+    margin-bottom: 32px;
+  }
+
+  .skool-icon {
+    font-size: 40px;
+    margin-bottom: 20px;
+  }
+
+  .skool-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .skool-card p {
+    font-size: 15px;
+    color: var(--warm-mist);
+    max-width: 440px;
+    margin: 0 auto 28px;
+    line-height: 1.7;
+  }
+
+  .steps-list {
+    text-align: left;
+    max-width: 400px;
+    margin: 0 auto 32px;
+  }
+
+  .steps-list-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(139,115,85,0.15);
+  }
+
+  .steps-list-item:last-child { border-bottom: none; }
+
+  .step-num-badge {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: var(--warm-amber);
+    flex-shrink: 0;
+    width: 28px;
+  }
+
+  .step-text {
+    font-size: 14px;
+    color: var(--warm-mist);
+    line-height: 1.6;
+  }
+
+  .step-text strong {
+    color: var(--marble-cream);
+    font-weight: 400;
+  }
+
+  /* ─── CONFIRMATION STEP ──────────────────────────────── */
+  .confirm-wrap {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 100px 24px;
+    text-align: center;
+  }
+
+  .confirm-mark {
+    width: 72px; height: 72px;
+    border: 1px solid var(--sacred-gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 32px;
+    font-size: 28px;
+  }
+
+  /* ─── PROGRESS BAR ───────────────────────────────────── */
+  .progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    background: var(--sacred-gold);
+    transition: width 0.5s ease;
+    z-index: 100;
+  }
+
+  /* ─── STEP INDICATOR ─────────────────────────────────── */
+  .step-indicator {
+    position: fixed;
+    top: 20px; right: 24px;
+    font-family: 'Jost', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(181,169,154,0.4);
+    z-index: 100;
+  }
+
+  /* ─── BACK BUTTON ────────────────────────────────────── */
+  .back-btn {
+    position: fixed;
+    top: 18px; left: 24px;
+    font-family: 'Jost', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(181,169,154,0.4);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    display: none;
+    z-index: 100;
+    transition: color 0.25s;
+  }
+
+  .back-btn:hover { color: var(--warm-mist); }
+  .back-btn.visible { display: block; }
+
+  /* Error state */
+  .field-error {
+    font-size: 11px;
+    color: #c97d7d;
+    margin-top: 6px;
+    letter-spacing: 0.5px;
+    display: none;
+  }
+
+  input.error { border-color: #c97d7d; }
+
+  /* Loading state */
+  .loading { opacity: 0.6; pointer-events: none; }
+
+  @media (max-width: 600px) {
+    .phases { flex-direction: column; }
+    .phase { border-right: none; border-bottom: 1px solid rgba(139,115,85,0.3); }
+    .phase:last-child { border-bottom: none; }
+    .podcast-card { flex-direction: column; gap: 8px; }
+    .podcast-num { font-size: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Progress bar -->
+<div class="progress-bar" id="progressBar" style="width: 0%"></div>
+
+<!-- Step indicator -->
+<div class="step-indicator" id="stepIndicator"></div>
+
+<!-- Back button -->
+<button class="back-btn" id="backBtn" onclick="goBack()">← Back</button>
+
+
+<!-- ═══════════════════════════════════════════════════
+     STEP 1 · HERO / LANDING
+═══════════════════════════════════════════════════ -->
+<div class="step active" id="step-1">
+  <section class="hero">
+    <div class="hero-glow"></div>
+
+    <div class="eyebrow">Men's Sexual Mastery · Free Challenge</div>
+
+    <h1 class="hero-headline">
+      21 Days of <em>Semen Intention.</em><br>Most men won't make it.<br>Will you?
+    </h1>
+
+    <div class="divider"></div>
+
+    <p class="hero-sub">
+      This is not a suppression practice. This is a reclamation. 21 days to turn unconscious habit into conscious choice — and transform your sexual energy into the most potent fuel of your life.
+    </p>
+
+    <div class="phases">
+      <div class="phase">
+        <span class="phase-days">Days 1–5</span>
+        <span class="phase-name">Awareness</span>
+        <span class="phase-desc">Old patterns surface. You see them clearly for the first time.</span>
+      </div>
+      <div class="phase">
+        <span class="phase-days">Days 5–10</span>
+        <span class="phase-name">Confrontation</span>
+        <span class="phase-desc">The hardest stretch. Where most men reset. Brotherhood holds you.</span>
+      </div>
+      <div class="phase">
+        <span class="phase-days">Days 10–21</span>
+        <span class="phase-name">Integration</span>
+        <span class="phase-desc">The exhale. Clarity, presence, and energy you haven't felt before.</span>
+      </div>
+    </div>
+
+    <button class="cta-btn" onclick="goToStep(2)">Claim Your Spot — It's Free</button>
+    <p class="cta-note">Free. No credit card. Brotherhood included.</p>
+  </section>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     STEP 2 · FORM
+═══════════════════════════════════════════════════ -->
+<div class="step" id="step-2">
+  <div class="form-wrap">
+    <div class="step-eyebrow">Step 1 of 3 · Join the Challenge</div>
+
+    <h2 class="step-headline">You're one step away, brother.</h2>
+
+    <p class="step-sub">
+      Enter your details below. We'll send you everything you need to prepare — before the challenge begins.
+    </p>
+
+    <div class="field-group">
+      <label for="firstName">First Name</label>
+      <input type="text" id="firstName" name="firstName" placeholder="Your first name" autocomplete="given-name">
+      <div class="field-error" id="err-name">Please enter your first name.</div>
+    </div>
+
+    <div class="field-group">
+      <label for="email">Email Address</label>
+      <input type="email" id="email" name="email" placeholder="your@email.com" autocomplete="email">
+      <div class="field-error" id="err-email">Please enter a valid email address.</div>
+    </div>
+
+    <div class="field-group">
+      <label for="phone">Phone Number <span style="color:var(--warm-mist);font-size:9px;letter-spacing:1px;">(For WhatsApp Brotherhood Group)</span></label>
+      <input type="tel" id="phone" name="phone" placeholder="+1 (555) 000-0000" autocomplete="tel">
+      <div class="field-error" id="err-phone">Please enter your phone number.</div>
+    </div>
+
+    <button class="cta-btn submit-btn" id="submitBtn" onclick="handleSubmit()">
+      Enter the Challenge
+    </button>
+
+    <p class="privacy-note">Your information is private. We don't sell data or spam.</p>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     STEP 3 · WELCOME VIDEO
+═══════════════════════════════════════════════════ -->
+<div class="step" id="step-3">
+  <div class="video-wrap">
+    <div class="step-eyebrow">Step 2 of 3 · Your Welcome</div>
+
+    <h2 class="step-headline" style="text-align:center; margin-bottom:12px;">
+      Welcome to the Brotherhood, <span id="nameDisplay"></span>.
+    </h2>
+
+    <p class="step-sub" style="text-align:center; margin-bottom:32px;">
+      Watch this short video from Ben and Ian before you go any further. It'll take 5 minutes and set the frame for the entire 21 days.
+    </p>
+
+    <!-- ─────────────────────────────────────────────────────
+         REPLACE THE src BELOW WITH YOUR ACTUAL VIDEO EMBED.
+         Options:
+           Vimeo:   src="https://player.vimeo.com/video/YOUR_VIDEO_ID"
+           YouTube: src="https://www.youtube.com/embed/YOUR_VIDEO_ID"
+           Direct:  Use <video> tag below instead
+    ───────────────────────────────────────────────────── -->
+    <div class="video-frame" id="videoFrame">
+      <!-- Placeholder shown until you add the real src above -->
+      <div class="video-placeholder">
+        <div class="play-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M6 4L16 10L6 16V4Z" fill="#C4A97D"/>
+          </svg>
+        </div>
+        <div class="video-label">Welcome Video</div>
+        <div style="font-size:12px; color:rgba(181,169,154,0.5); margin-top:4px;">Replace this placeholder with your embed URL</div>
+      </div>
+    </div>
+
+    <!-- To use your own video file instead of an embed, replace the div above with:
+    <div class="video-frame">
+      <video controls playsinline>
+        <source src="YOUR_VIDEO_FILE.mp4" type="video/mp4">
+      </video>
+    </div>
+    -->
+
+    <div style="text-align:center;">
+      <button class="cta-btn" onclick="goToStep(4)">I've Watched the Video →</button>
+      <p class="cta-note" style="margin-top:12px;">Ready to go deeper? Your homework is next.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     STEP 4 · PODCAST HOMEWORK
+═══════════════════════════════════════════════════ -->
+<div class="step" id="step-4">
+  <div class="content-wrap">
+    <div class="step-eyebrow">Step 3 of 3 · Your Homework</div>
+
+    <h2 class="step-headline" style="text-align:center; margin-bottom:12px;">
+      Before Day 1 Begins
+    </h2>
+
+    <p class="step-sub" style="text-align:center; margin-bottom:40px;">
+      Listen to this episode. It's the blueprint for everything you're about to go through — the three phases, the patterns that cause men to quit, and what separates the brothers who make it to Day 21.
+    </p>
+
+    <!-- Podcast card -->
+    <div class="podcast-card">
+      <div class="podcast-num">EP</div>
+      <div class="podcast-info">
+        <h3>Semen Intention: Why Most Men Quit (And How to Make It)</h3>
+        <p>
+          Ben and Ian break down the 21-day semen intention challenge from inside their community — what happened, who made it, who reset, and the science behind all three phases. This is your foundation.
+        </p>
+        <!-- REPLACE HREF WITH YOUR ACTUAL PODCAST LINK (Spotify, Apple, etc.) -->
+        <a class="listen-link" href="YOUR_PODCAST_LINK_HERE" target="_blank" rel="noopener">
+          Listen on Spotify / Apple Podcasts →
+        </a>
+      </div>
+    </div>
+
+    <div style="text-align:center;">
+      <button class="cta-btn" onclick="goToStep(5)">Listened — Take Me to the Community →</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     STEP 5 · SKOOL COMMUNITY
+═══════════════════════════════════════════════════ -->
+<div class="step" id="step-5">
+  <div class="content-wrap">
+
+    <div class="skool-card">
+      <div class="skool-icon">⚔️</div>
+      <h3>Join the Brotherhood on Skool</h3>
+      <p>
+        The challenge lives inside our Skool community. Head there now, get yourself set up, and complete the Getting Started material before Day 1. This is where the accountability, the daily check-ins, and the brotherhood happen.
+      </p>
+
+      <div class="steps-list">
+        <div class="steps-list-item">
+          <span class="step-num-badge">1.</span>
+          <span class="step-text"><strong>Join the community</strong> — click the button below and create your free Skool account.</span>
+        </div>
+        <div class="steps-list-item">
+          <span class="step-num-badge">2.</span>
+          <span class="step-text"><strong>Complete the Getting Started section</strong> — this sets the foundation for the 21 days.</span>
+        </div>
+        <div class="steps-list-item">
+          <span class="step-num-badge">3.</span>
+          <span class="step-text"><strong>Set your intention</strong> — post it in the community before Day 1. This is your commitment.</span>
+        </div>
+        <div class="steps-list-item">
+          <span class="step-num-badge">4.</span>
+          <span class="step-text"><strong>WhatsApp group</strong> — we'll add you manually once we see you in Skool. Watch for a message from Ben or Ian.</span>
+        </div>
+      </div>
+
+      <!-- REPLACE HREF WITH YOUR ACTUAL SKOOL LINK -->
+      <a class="cta-btn" href="https://skool.com/menssexualmastery" target="_blank" rel="noopener">
+        Join the Skool Community →
+      </a>
+    </div>
+
+    <div style="text-align:center; margin-top:16px;">
+      <button class="cta-btn" onclick="goToStep(6)" style="opacity:0.7; font-size:10px; padding:14px 32px;">
+        I'm in Skool — Continue
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     STEP 6 · CONFIRMATION
+═══════════════════════════════════════════════════ -->
+<div class="step" id="step-6">
+  <div class="confirm-wrap">
+    <div class="confirm-mark">✦</div>
+
+    <div class="eyebrow" style="text-align:center; margin-bottom:20px;">You're in, brother.</div>
+
+    <h2 class="step-headline" style="margin-bottom:16px;">
+      The challenge starts with your intention.
+    </h2>
+
+    <div class="divider"></div>
+
+    <p style="color:var(--warm-mist); font-size:16px; line-height:1.75; margin-bottom:40px;">
+      Check your email — we've sent you everything you need. Ben and Ian will see you inside the Skool community. Your WhatsApp invite is coming. Show up. Do the work. Let's go.
+    </p>
+
+    <div style="border:1px solid rgba(139,115,85,0.3); padding:28px; margin-bottom:40px; text-align:left;">
+      <div class="eyebrow" style="margin-bottom:16px; text-align:left;">Your next three moves</div>
+      <div class="steps-list">
+        <div class="steps-list-item">
+          <span class="step-num-badge">1.</span>
+          <span class="step-text">Listen to the podcast episode (your homework)</span>
+        </div>
+        <div class="steps-list-item">
+          <span class="step-num-badge">2.</span>
+          <span class="step-text">Get set up in Skool and complete Getting Started</span>
+        </div>
+        <div class="steps-list-item">
+          <span class="step-num-badge">3.</span>
+          <span class="step-text">Post your intention in the community before Day 1</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="eyebrow" style="text-align:center; margin-bottom:16px;">Find us everywhere</div>
+    <div style="display:flex; gap:24px; justify-content:center; flex-wrap:wrap;">
+      <a href="https://skool.com/menssexualmastery" target="_blank" class="listen-link">Skool Community</a>
+      <a href="https://instagram.com/mens.sexual.mastery" target="_blank" class="listen-link">Instagram</a>
+      <a href="YOUR_PODCAST_LINK_HERE" target="_blank" class="listen-link">Podcast</a>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════════════════ -->
+<script>
+  let currentStep = 1;
+  const totalSteps = 6;
+  const stepLabels = ['', '', 'Step 1 of 3', 'Step 2 of 3', 'Step 3 of 3', 'Community', 'Complete'];
+
+  function goToStep(n) {
+    document.getElementById('step-' + currentStep).classList.remove('active');
+    currentStep = n;
+    document.getElementById('step-' + currentStep).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    updateUI();
+  }
+
+  function goBack() {
+    if (currentStep > 1) goToStep(currentStep - 1);
+  }
+
+  function updateUI() {
+    const pct = ((currentStep - 1) / (totalSteps - 1)) * 100;
+    document.getElementById('progressBar').style.width = pct + '%';
+    document.getElementById('stepIndicator').textContent = stepLabels[currentStep] || '';
+    document.getElementById('backBtn').classList.toggle('visible', currentStep > 1 && currentStep < 6);
+  }
+
+  function validateEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  }
+
+  function handleSubmit() {
+    const name  = document.getElementById('firstName').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+
+    let valid = true;
+
+    // Clear previous errors
+    ['firstName','email','phone'].forEach(id => {
+      document.getElementById(id).classList.remove('error');
+    });
+    ['err-name','err-email','err-phone'].forEach(id => {
+      document.getElementById(id).style.display = 'none';
+    });
+
+    if (!name) {
+      document.getElementById('firstName').classList.add('error');
+      document.getElementById('err-name').style.display = 'block';
+      valid = false;
+    }
+
+    if (!validateEmail(email)) {
+      document.getElementById('email').classList.add('error');
+      document.getElementById('err-email').style.display = 'block';
+      valid = false;
+    }
+
+    if (!phone || phone.length < 7) {
+      document.getElementById('phone').classList.add('error');
+      document.getElementById('err-phone').style.display = 'block';
+      valid = false;
+    }
+
+    if (!valid) return;
+
+    // Show name on welcome step
+    document.getElementById('nameDisplay').textContent = name + '.';
+
+    // ─────────────────────────────────────────────────────────────
+    // EMAIL LIST INTEGRATION
+    // Replace the section below with your actual email platform.
+    //
+    // OPTION A — Mailchimp (add your form action URL):
+    //   submitToMailchimp(name, email, phone);
+    //
+    // OPTION B — ConvertKit / Kit (add your form ID):
+    //   submitToConvertKit(name, email, phone);
+    //
+    // OPTION C — ActiveCampaign (add your API URL):
+    //   submitToActiveCampaign(name, email, phone);
+    //
+    // OPTION D — Zapier Webhook (simplest if you're on Wix):
+    //   submitToZapier(name, email, phone);
+    //
+    // The Zapier route is recommended for Wix — you create a
+    // Zapier webhook, paste the URL below, and connect it to
+    // Mailchimp/ConvertKit/your CRM on the Zapier side.
+    // ─────────────────────────────────────────────────────────────
+
+    const ZAPIER_WEBHOOK_URL = 'YOUR_ZAPIER_WEBHOOK_URL_HERE';
+
+    if (ZAPIER_WEBHOOK_URL && ZAPIER_WEBHOOK_URL !== 'YOUR_ZAPIER_WEBHOOK_URL_HERE') {
+      const btn = document.getElementById('submitBtn');
+      btn.textContent = 'Sending...';
+      btn.classList.add('loading');
+
+      fetch(ZAPIER_WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ firstName: name, email, phone, source: '21-day-challenge-landing', timestamp: new Date().toISOString() })
+      })
+      .then(() => { goToStep(3); })
+      .catch(() => {
+        // Fail silently — still move forward, log manually
+        console.warn('Webhook failed — proceeding anyway.');
+        goToStep(3);
+      })
+      .finally(() => {
+        btn.textContent = 'Enter the Challenge';
+        btn.classList.remove('loading');
+      });
+    } else {
+      // No webhook configured — proceed anyway (dev/preview mode)
+      console.log('Form data (dev mode):', { name, email, phone });
+      goToStep(3);
+    }
+  }
+
+  // Init
+  updateUI();
+</script>
+
+</body>
+</html>
